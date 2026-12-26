@@ -1,0 +1,86 @@
+import type { RoleDefinition, RoleId } from '@/types/domain'
+
+export const ROLES: Record<RoleId, RoleDefinition> = {
+  owner: {
+    id: 'owner',
+    label: 'Supplier Owner',
+    description: 'Full administrative access across all modules, approvals, billing, reports, and demo settings.',
+    avatarInitials: 'SO',
+    permissions: {
+      equipment: { view: true, create: true, edit: true, archive: true },
+      quotations: { view: true, create: true, edit: true, approve: true, allocate: true, archive: true },
+      installations: { view: true, create: true, edit: true, complete: true, archive: true },
+      assets: { view: true, create: true, edit: true, archive: true },
+      service: { view: true, create: true, edit: true, complete: true, archive: true },
+      billing: { view: true, create: true, edit: true, post: true, payment: true, reverse: true, archive: true },
+      reports: { view: true, export: true },
+      settings: { view: true, edit: true, reset: true },
+    },
+  },
+  sales: {
+    id: 'sales',
+    label: 'Sales Coordinator',
+    description: 'Manages customers, quotations, and stock allocation requests; views catalogue and billing.',
+    avatarInitials: 'SC',
+    permissions: {
+      equipment: { view: true, create: false, edit: false, archive: false },
+      quotations: { view: true, create: true, edit: true, approve: false, allocate: true, archive: false },
+      installations: { view: true, create: true, edit: false, complete: false, archive: false },
+      assets: { view: true, create: false, edit: false, archive: false },
+      service: { view: true, create: false, edit: false, complete: false, archive: false },
+      billing: { view: true, create: false, edit: false, post: false, payment: false, reverse: false, archive: false },
+      reports: { view: true, export: true },
+      settings: { view: true, edit: false, reset: false },
+    },
+  },
+  installer: {
+    id: 'installer',
+    label: 'Installation Manager',
+    description: 'Schedules installations, updates handover checklists, and records asset warranty handovers.',
+    avatarInitials: 'IM',
+    permissions: {
+      equipment: { view: true, create: false, edit: false, archive: false },
+      quotations: { view: true, create: false, edit: false, approve: false, allocate: false, archive: false },
+      installations: { view: true, create: true, edit: true, complete: true, archive: false },
+      assets: { view: true, create: true, edit: true, archive: false },
+      service: { view: true, create: true, edit: false, complete: false, archive: false },
+      billing: { view: false, create: false, edit: false, post: false, payment: false, reverse: false, archive: false },
+      reports: { view: true, export: false },
+      settings: { view: true, edit: false, reset: false },
+    },
+  },
+  technician: {
+    id: 'technician',
+    label: 'Service Technician (Demo)',
+    description: 'Logs service visits, recorded observations, and AMC ticket completion notes.',
+    avatarInitials: 'ST',
+    permissions: {
+      equipment: { view: true, create: false, edit: false, archive: false },
+      quotations: { view: false, create: false, edit: false, approve: false, allocate: false, archive: false },
+      installations: { view: true, create: false, edit: false, complete: false, archive: false },
+      assets: { view: true, create: false, edit: true, archive: false },
+      service: { view: true, create: true, edit: true, complete: true, archive: false },
+      billing: { view: false, create: false, edit: false, post: false, payment: false, reverse: false, archive: false },
+      reports: { view: true, export: false },
+      settings: { view: true, edit: false, reset: false },
+    },
+  },
+  accounts: {
+    id: 'accounts',
+    label: 'Accounts User',
+    description: 'Handles invoicing, local demo payments, reversals, supplier POs, and financial reports.',
+    avatarInitials: 'AU',
+    permissions: {
+      equipment: { view: true, create: false, edit: false, archive: false },
+      quotations: { view: true, create: false, edit: false, approve: false, allocate: false, archive: false },
+      installations: { view: true, create: false, edit: false, complete: false, archive: false },
+      assets: { view: true, create: false, edit: false, archive: false },
+      service: { view: true, create: false, edit: false, complete: false, archive: false },
+      billing: { view: true, create: true, edit: true, post: true, payment: true, reverse: true, archive: true },
+      reports: { view: true, export: true },
+      settings: { view: true, edit: false, reset: false },
+    },
+  },
+}
+
+export const ROLE_LIST: RoleDefinition[] = Object.values(ROLES)
